@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appizy Creators - Get paid to post</title>
+<meta name="description" content="Appizy pays creators to post short videos about our AI app builder. No big following needed. Apply in 2 minutes.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/logo.jpg">
+<meta property="og:title" content="Get paid to make content - Appizy Creators">
+<meta property="og:description" content="No big following needed. We coach you, you post, you get paid on views.">
+<meta name="theme-color" content="#03060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Design tokens - same as the Appizy landing (landing.html)
+   ========================================================== */
+:root{
+  --base:#03060d;
+  --base-2:#070c18;
+  --raised:#0b0f19;
+  --elevated:#0d1424;
+  --ink:#eef3ff;
+  --fg-2:#c9d5f0b3;
+  --fg-3:#c9d5f06b;
+  --fg-muted:#c9d5f055;
+  --blue:#4aa8ff;
+  --blue-hi:#7cc4ff;
+  --blue-deep:#1f6fff;
+  --logo-blue:#2a4df2;
+  --ok:#34d27b;
+  --line:#ffffff14;
+  --line-strong:#ffffff1f;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --radius-xl:.875rem;
+  --radius-2xl:1.375rem;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:1rem}
+@media(min-width:640px){.wrap{padding-inline:1.5rem}}
+.accent{color:var(--blue-hi)}
+
+/* Background: blue glow + stars (Appizy landing) */
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(90% 55% at 50% -10%,#1f6fff2e,#0000 70%),
+  radial-gradient(60% 40% at 50% 30%,#1f6fff1f,#0000 70%),var(--base)}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fffd,#0000),radial-gradient(1.2px 1.2px at 90px 140px,#fffb,#0000),radial-gradient(1.8px 1.8px at 160px 60px,#bfe2ff,#0000),radial-gradient(1.2px 1.2px at 230px 210px,#fffc,#0000),radial-gradient(1.8px 1.8px at 280px 110px,#fff,#0000),radial-gradient(1.2px 1.2px at 60px 250px,#bfe2ffcc,#0000),radial-gradient(1.2px 1.2px at 190px 280px,#fffa,#0000);
+  background-size:300px 300px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.6}to{opacity:1}}
+
+/* Header (Appizy .hd) */
+.hd{position:sticky;top:10px;z-index:30;height:58px;margin:10px 12px 0;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;border-radius:20px;background:#0b0f1acc;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px #ffffff17,0 10px 30px -10px #000c,0 6px 34px -6px #1f6fff5c}
+.hd::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:-18px;height:110px;border-radius:50%;background:radial-gradient(closest-side,#1f6fff40,#0000);filter:blur(16px);pointer-events:none}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo img{width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px #ffffff1a,0 6px 18px -6px var(--blue)}
+.logo b{font-weight:800}.logo b span{color:var(--logo-blue)}
+.hd-tag{font-size:13px;font-weight:600;color:var(--fg-2);padding:8px 14px;border-radius:99px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff17}
+@media(min-width:900px){.hd{height:64px;max-width:1080px;margin:14px auto 0;top:14px;padding:0 12px 0 22px}}
+
+/* CTA (Appizy .cta + knob + sheen) */
+.cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 70px 0 28px;border:0;border-radius:99px;cursor:pointer;
+  background:linear-gradient(to bottom right,#2f86f0,var(--blue));color:#fff;font-size:16.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 0 18px 1px #4aa8ff4d,0 0 44px 8px #1f6fff29;transition:transform .15s var(--ease),filter .3s var(--ease)}
+.cta:hover{filter:brightness(1.06)}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#0000 35%,#ffffff40 50%,#0000 65%);transform:translateX(-120%);animation:sheen 4.5s var(--ease-in-out) 1.5s infinite}
+@keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.cta-knob{position:absolute;right:6px;top:6px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--blue-deep);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.cta-knob svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.cta:hover .cta-knob{transform:translateX(3px)}}
+
+/* Callout pill */
+.callout{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;padding:.5rem 1rem;border-radius:999px;border:1px solid #0000;font-size:.875rem;font-weight:600;letter-spacing:.01em;color:var(--ink);
+  background:linear-gradient(#0d1730f2,#0a1226f2) padding-box,linear-gradient(135deg,#8fd0ffcc,#4aa8ff26 50%,#3b7bff99) border-box;box-shadow:0 0 0 1px #4aa8ff14,0 10px 36px -12px #1f6fffcc}
+.callout i{width:.5rem;height:.5rem;border-radius:999px;background:var(--ok);box-shadow:0 0 0 3px #34d27b26}
+
+/* Hero */
+.hero{position:relative;padding-top:2.5rem;padding-bottom:3rem;overflow-x:clip}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 40% at 50% 20%,#1f6fff40,#0000 70%),radial-gradient(50% 30% at 80% 0%,#4aa8ff24,#0000 70%)}
+@media(min-width:1024px){.hero{padding-top:4.5rem;padding-bottom:4rem}}
+.hero-copy{text-align:center}
+.headline{font-weight:800;letter-spacing:-.045em;text-wrap:balance;line-height:1.04;margin:0 auto;max-width:15em;font-size:34px}
+@media(min-width:768px){.headline{font-size:50px}}
+@media(min-width:1024px){.headline{font-size:62px}}
+.lede{margin:1rem auto 0;max-width:36rem;color:var(--fg-2);font-size:1rem;line-height:1.55;text-wrap:pretty}
+@media(min-width:640px){.lede{font-size:1.125rem}}
+main{overflow-x:clip}
+
+/* Avatars */
+.avatar{width:2rem;height:2rem;border-radius:999px;box-shadow:0 0 0 2px var(--base),0 0 0 3px #ffffff1a;display:grid;place-items:center;font-size:.6875rem;font-weight:700;color:#fff}
+
+/* Shared video slot */
+.vslot{position:relative;aspect-ratio:9/16;border-radius:1.5rem;overflow:hidden;background:
+  radial-gradient(120% 70% at 20% 0%,#1f6fff55,#0000 60%),
+  radial-gradient(90% 60% at 100% 100%,#4aa8ff33,#0000 60%),#060b18;isolation:isolate}
+.vslot video,.vslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vslot-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;text-align:center;padding:1rem;color:var(--fg-3);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.vslot-ph::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle at 1px 1px,#ffffff14 1px,#0000 0);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 10%,#0000 70%);mask-image:radial-gradient(circle at 50% 45%,#000 10%,#0000 70%)}
+.play{width:3.5rem;height:3.5rem;border-radius:999px;display:grid;place-items:center;background:#ffffff1a;border:1px solid #ffffff2e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;transition:transform .2s var(--ease),background .2s}
+.play svg{width:18px;height:18px;margin-left:3px}
+.vslot:hover .play{transform:scale(1.06);background:#ffffff26}
+.vmeta{position:absolute;inset:auto 0 0 0;padding:2.5rem .875rem .875rem;background:linear-gradient(#0000,#03060de6);display:flex;align-items:center;gap:.625rem;z-index:2}
+.vmeta .avatar{box-shadow:0 0 0 2px #ffffff26;flex:none}
+.vmeta-name{font-size:.875rem;font-weight:600;line-height:1.2}
+.vmeta-sub{font-size:.75rem;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbadge{position:absolute;top:.75rem;left:.75rem;z-index:2;font-size:.6875rem;font-weight:600;padding:.25rem .5rem;border-radius:999px;background:#34d27b1f;color:#5ef2a8;border:1px solid #34d27b40;font-variant-numeric:tabular-nums}
+
+/* Sections */
+.section{padding-block:4.5rem;border-top:1px solid #ffffff0d}
+@media(min-width:1024px){.section{padding-block:6.5rem}}
+.band{background:linear-gradient(#ffffff04,#ffffff02)}
+.h2{font-weight:800;letter-spacing:-.04em;text-wrap:balance;line-height:1.08;text-align:center;margin:0;font-size:32px}
+@media(min-width:900px){.h2{font-size:48px}}
+
+/* Form */
+.form-shell{max-width:44rem;margin:2rem auto 0;position:relative}
+.form-shell::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:calc(1.5rem + 1px);background:linear-gradient(135deg,#8fd0ffcc,#4aa8ff26 50%,#3b7bff99);opacity:.6}
+.form-card{border-radius:1.5rem;background:linear-gradient(#0d1730d9,#0a1226f2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:1.25rem;box-shadow:0 40px 120px -40px #1f6fffaa,0 0 60px -10px #1f6fff55,inset 0 1px #ffffff1f}
+@media(min-width:640px){.form-card{padding:2.25rem}}
+.form-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.form-top h3{margin:0;font-size:1.125rem;letter-spacing:-.02em}
+.form-top span{font-size:.8125rem;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.progress{height:4px;border-radius:999px;background:#ffffff14;overflow:hidden;margin-bottom:1.75rem}
+.progress i{display:block;height:100%;width:33.33%;border-radius:inherit;background:linear-gradient(90deg,var(--blue-deep),var(--blue-hi));box-shadow:0 0 10px var(--blue);transition:width .45s var(--ease)}
+.fstep{display:none;gap:1.25rem}
+.fstep.is-on{display:grid;animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.row2{display:grid;gap:1.25rem}
+.row2--always{grid-template-columns:1fr 1fr}
+.field-solo{display:contents}
+@media(min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:.5rem;min-width:0}
+.field>label,.field>.lbl{font-size:.875rem;font-weight:500;color:var(--fg-2)}
+.hint{font-size:.75rem;color:var(--fg-3);margin-top:-.125rem}
+.req{color:var(--blue-hi)}
+.input{width:100%;padding:.8125rem 1rem;border-radius:var(--radius-xl);border:1px solid var(--line-strong);background:#ffffff08;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;font-size:1rem}
+.input::placeholder{color:var(--fg-muted)}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4aa8ff33;background:#ffffff0d}
+select.input{appearance:none;-webkit-appearance:none;padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23c9d5f0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:16px}
+select.input option{background:var(--elevated);color:var(--ink)}
+textarea.input{min-height:5.5rem;resize:vertical}
+.field.has-error .input{border-color:#ff5d7a}
+.err{display:none;font-size:.75rem;color:#ff8da1}
+.field.has-error .err{display:block}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:inline-flex;align-items:center;padding:.625rem 1rem;border-radius:999px;border:1px solid var(--line-strong);background:#ffffff08;font-size:.875rem;color:var(--fg-2);cursor:pointer;transition:all .15s var(--ease)}
+.choice span:hover{border-color:#ffffff38;color:var(--ink)}
+.choice input:checked+span{border-color:var(--blue);background:#4aa8ff2b;color:#fff;box-shadow:0 0 0 3px #4aa8ff22}
+.choice input:focus-visible+span{outline:2px solid var(--blue-hi);outline-offset:2px}
+.conditional{display:none}
+.conditional.is-on{display:grid}
+.form-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.5rem}
+.btn-ghost{background:none;border:0;color:var(--fg-2);font-size:.9375rem;font-weight:500;cursor:pointer;padding:.75rem .25rem}
+.btn-ghost:hover{color:var(--ink)}
+.form-nav .cta:disabled{opacity:.7;cursor:default}
+@media(max-width:640px){.form-nav{flex-direction:column-reverse;align-items:stretch;gap:.25rem}.nav-spacer{display:none}.form-nav .cta{width:100%;padding:0 64px;font-size:1.0625rem}.btn-ghost{align-self:center}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-err{margin:.75rem 0 0;padding:.625rem .875rem;border-radius:var(--radius-xl);background:#ff5d7a1a;border:1px solid #ff5d7a4d;color:#ffb3c1;font-size:.875rem}
+.form-foot{margin:1.25rem 0 0;text-align:center;font-size:.75rem;color:var(--fg-3)}
+.success{display:none;text-align:center;padding:1.5rem 0 .5rem}
+.success.is-on{display:block;animation:fade .4s var(--ease)}
+.success-ico{width:4rem;height:4rem;margin:0 auto 1.25rem;border-radius:999px;display:grid;place-items:center;background:#34d27b1f;border:1px solid #34d27b4d;color:#5ef2a8}
+.success-ico svg{width:28px;height:28px}
+.success h3{margin:0;font-size:1.5rem;letter-spacing:-.025em}
+.success p{margin:.75rem auto 0;max-width:26rem;color:var(--fg-2)}
+
+/* Phone: step 1 fits one screen, Continue sits in the thumb zone */
+@media(max-width:640px){
+.hero{padding-top:1.5rem;padding-bottom:2rem}
+.callout{margin-bottom:.625rem;padding:.3125rem .875rem;font-size:.8125rem}
+.headline{font-size:34px}
+.lede{margin-top:.5rem;font-size:.9375rem;line-height:1.45}
+.form-shell{margin-top:1rem}
+.form-card{padding:1rem 1rem .75rem;border-radius:1.25rem}
+.form-shell::before{border-radius:calc(1.25rem + 1px)}
+.form-top{display:none}
+.progress{margin-bottom:.875rem}
+.fstep,.row2{gap:.75rem}
+.field{gap:.3125rem}
+.field>label,.field>.lbl{font-size:.8125rem}
+.input{padding:.625rem .875rem}
+.hint{font-size:.6875rem;line-height:1.35}
+.choice span{padding:.5rem .875rem}
+.form-nav{position:sticky;bottom:0;z-index:5;margin:.5rem -1rem 0;padding:.625rem 1rem calc(.625rem + env(safe-area-inset-bottom,0px));background:linear-gradient(#0a122600,#0a1226 30%)}
+.form-foot{margin-top:.25rem}
+}
+
+/* Testimonials wall */
+.wall{margin-top:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:768px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
+@media(min-width:1100px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wall .vcard{border-radius:1.5rem;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff14;padding:.375rem;transition:transform .3s var(--ease),box-shadow .3s}
+.wall .vcard:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #7cc4ff40,0 20px 50px -24px #1f6fff88}
+.wall .vslot{border-radius:1.25rem}
+.vquote{padding:.75rem .625rem .5rem;font-size:.875rem;color:var(--fg-2);line-height:1.5;margin:0}
+
+/* Footer (Appizy .ft) */
+.ft{padding:40px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid #ffffff0d;color:var(--fg-3);font-size:13px}
+.ft-row{display:flex;flex-direction:column;gap:1rem;align-items:center;justify-content:space-between}
+@media(min-width:768px){.ft-row{flex-direction:row}}
+.ft a:hover{color:var(--ink)}
+
+/* Reveal */
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hd">
+  <a class="logo" href="#apply" aria-label="Appizy"><img src="assets/logo.jpg" alt=""><b>App<span>izy</span></b></a>
+  <span class="hd-tag">Creator program</span>
+</header>
+
+<main>
+<!-- ============ HERO + FORM ============ -->
+<section class="hero" id="apply">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div><span class="callout"><i aria-hidden="true"></i>Content creators / UGCs</span></div>
+      <h1 class="headline">Get <span class="accent">paid to post</span> content for an AI&nbsp;app</h1>
+      <p class="lede">No big following needed. Apply in 2 minutes, we reply on WhatsApp.</p>
+    </div>
+
+    <!--
+      ===================================================================
+      FORM SLOT
+      To use your own tool instead (Tally, Typeform, Fillout...), replace
+      everything inside <div id="form-slot"> ... </div> with its embed code.
+      To keep this form, set FORM_ENDPOINT in the <script> at the bottom
+      (Google Apps Script web app, see apps-script/README.md).
+      Answers are sent as JSON.
+      ===================================================================
+    -->
+    <div class="form-shell">
+      <div class="form-card" id="form-slot">
+        <form id="applyForm" novalidate>
+          <div class="form-top"><h3 id="stepTitle">About you</h3><span id="stepCount">Step 1 of 3</span></div>
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+          <!-- STEP 1: contact -->
+          <fieldset class="fstep is-on" data-step="1" data-title="About you" style="border:0;padding:0;margin:0">
+            <div class="row2 row2--always">
+              <div class="field"><label for="f-name">First name <span class="req">*</span></label><input class="input" id="f-name" name="first_name" autocomplete="given-name" placeholder="Sarah" required><span class="err">Please enter your first name.</span></div>
+              <div class="field"><label for="f-email">Email <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><span class="err">Please enter a valid email.</span></div>
+            </div>
+            <div class="field-solo">
+              <div class="field"><label for="f-phone">WhatsApp number <span class="req">*</span></label><input class="input" id="f-phone" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required><span class="err">We need it to reach you.</span></div>
+            </div>
+            <div class="field"><label for="f-social">Link to your best or most followed social page <span class="req">*</span></label>
+              <input class="input" id="f-social" name="social_link" placeholder="instagram.com/yourhandle" required>
+              <span class="hint">Don't worry, we don't filter on followers. We just want to see your style.</span>
+              <span class="err">Please add a link.</span></div>
+          </fieldset>
+
+          <!-- STEP 2: experience -->
+          <fieldset class="fstep" data-step="2" data-title="Your experience" style="border:0;padding:0;margin:0">
+            <div class="field"><label for="f-country">Where are you based? <span class="req">*</span></label>
+                <select class="input" id="f-country" name="location" required>
+                  <option value="">Select…</option>
+                  <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia / New Zealand</option><option>Europe</option><option>Latin America</option><option>Other</option>
+                </select><span class="err">Please choose a location.</span></div>
+            <div class="field"><span class="lbl">Have you been paid for content creation before? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="paid_before" value="yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="paid_before" value="no"><span>No</span></label>
+              </div><span class="err">Please pick one.</span></div>
+            <div class="field conditional" id="paidDetails"><label for="f-paid-how">If yes, how was it? What did you do?</label>
+              <textarea class="input" id="f-paid-how" name="paid_before_details" placeholder="Which campaigns or brands, how you got paid, how it went…"></textarea></div>
+            <div class="field"><span class="lbl">Have you done UGC or clipping campaigns before? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="ugc_before" value="yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="ugc_before" value="no"><span>No</span></label>
+              </div><span class="err">Please pick one.</span></div>
+            <div class="row2">
+              <div class="field"><label for="f-views">Total organic views to date <span class="req">*</span></label>
+                <select class="input" id="f-views" name="lifetime_views" required>
+                  <option value="">Select…</option>
+                  <option>Under 100K</option><option>100K – 1M</option><option>1M – 10M</option><option>10M – 30M</option><option>30M+</option>
+                </select><span class="hint">All platforms, all time, roughly.</span><span class="err">Please choose a range.</span></div>
+              <div class="field"><label for="f-start">When did you start posting? <span class="req">*</span></label>
+                <select class="input" id="f-start" name="started_posting" required>
+                  <option value="">Select…</option>
+                  <option>Haven't started yet</option><option>Less than 6 months ago</option><option>6 – 12 months ago</option><option>1 – 2 years ago</option><option>More than 2 years ago</option>
+                </select><span class="err">Please choose one.</span></div>
+            </div>
+            <div class="field"><span class="lbl">Comfortable talking on camera? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="on_camera" value="yes" required><span>Yes, love it</span></label>
+                <label class="choice"><input type="radio" name="on_camera" value="learning"><span>Getting there</span></label>
+                <label class="choice"><input type="radio" name="on_camera" value="no"><span>Prefer faceless</span></label>
+              </div><span class="err">Please pick one.</span></div>
+          </fieldset>
+
+          <!-- STEP 3: goals -->
+          <fieldset class="fstep" data-step="3" data-title="Your goals" style="border:0;padding:0;margin:0">
+            <div class="field"><label for="f-job">What do you do right now? <span class="req">*</span></label>
+              <select class="input" id="f-job" name="current_job" required>
+                <option value="">Select…</option>
+                <option>Full-time job (9–5)</option><option>Part-time job</option><option>Student</option><option>Full-time creator</option><option>Between jobs</option><option>Other</option>
+              </select><span class="err">Please choose one.</span></div>
+            <div class="field"><span class="lbl">Would you like this to become your career? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="career" value="yes" required><span>Yes, full-time</span></label>
+                <label class="choice"><input type="radio" name="career" value="side"><span>Side income for now</span></label>
+                <label class="choice"><input type="radio" name="career" value="unsure"><span>Not sure yet</span></label>
+              </div><span class="err">Please pick one.</span></div>
+            <div class="field"><label for="f-ref">Who sent you here?</label>
+              <input class="input" id="f-ref" name="referred_by" placeholder="@creator handle">
+              <span class="hint">Filled in automatically if you came from a creator's story.</span></div>
+          </fieldset>
+
+          <input type="hidden" name="source" id="f-source">
+          <!-- Honeypot: hidden from people, bots fill it and get ignored -->
+          <input type="text" name="website" id="f-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-err" id="formErr" role="alert" hidden>Something went wrong. Check your connection and tap “Try again”.</p>
+          <div class="form-nav">
+            <button type="button" class="btn-ghost" id="backBtn" hidden>← Back</button>
+            <span class="nav-spacer"></span>
+            <button type="submit" class="cta" id="nextBtn"><span id="nextLbl">Continue</span><span class="cta-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status" aria-live="polite">
+          <div class="success-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Application received</h3>
+          <p>Thanks <span id="successName"></span>! Our team reviews every application. If it's a fit, we'll message you on WhatsApp to book your onboarding call.</p>
+        </div>
+        <p class="form-foot" id="formFoot">We never share your info.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO TESTIMONIALS ============ -->
+<section class="section band" id="creators" style="padding-top:3.5rem">
+  <div class="wrap">
+    <h2 class="h2" data-reveal>Hear it from <span class="accent">our creators</span></h2>
+    <!-- Cards are generated from the TESTIMONIALS list in the <script> below. -->
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-row">
+    <a class="logo" href="#apply" aria-label="Appizy"><img src="assets/logo.jpg" alt=""><b>App<span>izy</span></b></a>
+    <span>© <span id="yr"></span> Appizy. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG
+   ===================================================================== */
+
+// Where answers go. Leave empty = mock (answers logged in the console).
+// Paste the Google Apps Script web app URL here (see apps-script/README.md).
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxI1GvkWw6qG0V18Ty2oRFT5qacoy4jflZo9QHucYSlgNuzoCslOxDFIDRT1-m8k8iOAw/exec";
+
+// Video testimonials (10-15). For each card fill in:
+//   video:  URL of the .mp4 (vertical 9:16). Empty = placeholder.
+//   poster: optional thumbnail image URL.
+//   stat:   optional green badge, e.g. "$2.1K last month" or "1.2M views".
+const TESTIMONIALS = [
+  { name: "Creator 01", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 02", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 03", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 04", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 05", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 06", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 07", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 08", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 09", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 10", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 11", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 12", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+];
+
+/* =====================================================================
+   Referral tracking: ?ref=sarah  ->  prefills "Who sent you here?"
+   Also keeps utm_* params, sent with the application as `source`.
+   ===================================================================== */
+const params = new URLSearchParams(location.search);
+const ref = (params.get("ref") || params.get("r") || "").replace(/^@/, "").replace(/[^\w.\-]/g, "").slice(0, 30);
+if (ref) {
+  document.getElementById("f-ref").value = "@" + ref;
+}
+const source = {};
+for (const [k, v] of params) if (k === "ref" || k === "r" || k.startsWith("utm_")) source[k] = v.slice(0, 100);
+document.getElementById("f-source").value = JSON.stringify(source);
+
+/* =====================================================================
+   Video slots
+   ===================================================================== */
+const GRADS = ["#7cc4ff,#1f6fff","#4aa8ff,#2a4df2","#9fd6ff,#4aa8ff","#1f6fff,#34d27b","#2f86f0,#7cc4ff","#2a4df2,#9fd6ff"];
+const PLAY = '<span class="play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg></span>';
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function mountVideo(slot, src, poster){
+  if (!src) return;
+  const v = document.createElement("video");
+  v.src = src; v.playsInline = true; v.preload = "metadata"; v.loop = true;
+  if (poster) v.poster = poster;
+  slot.querySelector(".vslot-ph")?.remove();
+  slot.prepend(v);
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.setAttribute("aria-label","Play video");
+  btn.style.cssText = "position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:none;border:0;cursor:pointer";
+  btn.innerHTML = PLAY;
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".vslot video").forEach(o => { if (o !== v) o.pause(); });
+    if (v.paused) { v.muted = false; v.play(); btn.style.opacity = 0; } else { v.pause(); btn.style.opacity = 1; }
+  });
+  v.addEventListener("pause", () => btn.style.opacity = 1);
+  slot.append(btn);
+}
+
+const wall = document.getElementById("wall");
+TESTIMONIALS.forEach((t, i) => {
+  const card = document.createElement("article");
+  card.className = "vcard"; card.setAttribute("data-reveal","");
+  const initials = esc((t.name || "C").replace(/[^A-Za-z ]/g,"").split(" ").map(w=>w[0]).join("").slice(0,2) || "C");
+  card.innerHTML =
+    '<div class="vslot">' +
+      (t.stat ? '<span class="vbadge">' + esc(t.stat) + '</span>' : '') +
+      '<div class="vslot-ph">' + PLAY + 'Video coming soon</div>' +
+      '<div class="vmeta"><span class="avatar" style="background:linear-gradient(135deg,' + GRADS[i % GRADS.length] + ')">' + initials + '</span>' +
+      '<div><div class="vmeta-name">' + esc(t.name) + '</div><div class="vmeta-sub">' + esc(t.handle) + '</div></div></div>' +
+    '</div>' +
+    (t.quote ? '<p class="vquote">“' + esc(t.quote) + '”</p>' : '');
+  wall.append(card);
+  mountVideo(card.querySelector(".vslot"), t.video, t.poster);
+});
+
+/* =====================================================================
+   Multi-step form
+   ===================================================================== */
+const form = document.getElementById("applyForm");
+const steps = [...form.querySelectorAll(".fstep")];
+const nextBtn = document.getElementById("nextBtn");
+const nextLbl = document.getElementById("nextLbl");
+const formErr = document.getElementById("formErr");
+const backBtn = document.getElementById("backBtn");
+let cur = 0;
+
+function showStep(n){
+  cur = n;
+  steps.forEach((s, i) => s.classList.toggle("is-on", i === n));
+  document.getElementById("stepTitle").textContent = steps[n].dataset.title;
+  document.getElementById("stepCount").textContent = "Step " + (n + 1) + " of " + steps.length;
+  document.getElementById("progressBar").style.width = ((n + 1) / steps.length * 100) + "%";
+  backBtn.hidden = n === 0;
+  nextLbl.textContent = n === steps.length - 1 ? "Submit application" : "Continue";
+}
+
+function validate(step){
+  let ok = true, first = null;
+  step.querySelectorAll(".field").forEach(f => {
+    const inputs = [...f.querySelectorAll("input,select,textarea")].filter(el => el.required);
+    if (!inputs.length) return;
+    let valid;
+    if (inputs[0].type === "radio") valid = !!f.querySelector("input:checked");
+    else valid = inputs.every(el => el.value.trim() && el.checkValidity());
+    f.classList.toggle("has-error", !valid);
+    if (!valid) { ok = false; first = first || inputs[0]; }
+  });
+  if (first) first.focus({ preventScroll: false });
+  return ok;
+}
+
+form.addEventListener("change", e => {
+  e.target.closest(".field")?.classList.remove("has-error");
+  if (e.target.name === "paid_before")
+    document.getElementById("paidDetails").classList.toggle("is-on", e.target.value === "yes");
+});
+backBtn.addEventListener("click", () => showStep(cur - 1));
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validate(steps[cur])) return;
+  if (cur < steps.length - 1) { showStep(cur + 1); form.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+
+  const data = Object.fromEntries(new FormData(form));
+  data.submitted_at = new Date().toISOString();
+  data.page = location.href;
+  nextBtn.disabled = true; nextLbl.textContent = "Sending…"; formErr.hidden = true;
+  try {
+    if (FORM_ENDPOINT) {
+      // text/plain avoids a CORS preflight, which Google Apps Script can't answer
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const res = await r.json().catch(() => ({ ok: true }));
+      if (res.ok === false) throw new Error(res.error || "rejected");
+    } else {
+      console.info("[mock] application", data);
+    }
+    document.getElementById("successName").textContent = data.first_name || "";
+    form.hidden = true;
+    document.getElementById("formFoot").hidden = true;
+    document.getElementById("success").classList.add("is-on");
+  } catch (err) {
+    console.error(err);
+    nextBtn.disabled = false; nextLbl.textContent = "Try again";
+    formErr.hidden = false;
+  }
+});
+showStep(0);
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
